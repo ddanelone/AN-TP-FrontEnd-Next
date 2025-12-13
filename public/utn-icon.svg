@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="64" height="64" role="img" aria-label="Logo UTN con ecuaciones matemáticas">
+  <style>
+    .utn-text { font-family: Arial Black, Arial, sans-serif; font-weight: 900; fill: #004488; }
+    .math-text { font-family: 'Times New Roman', serif; font-style: italic; fill: #666666; font-size: 14px; }
+    .math-symbol { font-family: 'Times New Roman', serif; fill: #666666; font-size: 16px;}
+  </style>
+
+  <circle cx="60" cy="60" r="55" fill="#f4f4f4" stroke="#e0e0e0" stroke-width="1"/>
+
+  <g text-anchor="middle">
+    <text x="35" y="35" class="math-text" transform="rotate(-15, 35, 35)">∑ f ⁽ⁿ⁾/n! xⁿ</text>
+
+    <text x="85" y="35" class="math-text" transform="rotate(15, 85, 35)">∫ e⁻ⁱʷᵗ dt</text>
+
+     <text x="60" y="100" class="math-text" font-size="12px">∂θ/∂t = ∂/∂z(...)</text>
+  </g>
+
+  <text x="60" y="75" text-anchor="middle" font-size="40" class="utn-text">UTN</text>
+
+  <path d="M60 45 L63 50 L68 50 L70 55 L66 59 L68 64 L63 63 L60 68 L57 63 L52 64 L54 59 L50 55 L52 50 L57 50 Z" fill="none" stroke="#004488" stroke-width="2" opacity="0.3" />
+
+</svg>

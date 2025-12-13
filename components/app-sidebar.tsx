@@ -1,12 +1,12 @@
 import {
-  Flame,
   FunctionSquare,
-  Sigma,
   AudioWaveform,
   ImagePlay,
   LayoutList,
   Clipboard,
   Spline,
+  Droplets,
+  Layers,
 } from "lucide-react";
 
 import {
@@ -56,12 +56,12 @@ const items = [
   {
     title: "Trabajo Práctico N°5",
     url: "tp5",
-    icon: Flame,
+    icon: Droplets,
   },
   {
     title: "Trabajo Práctico N°6",
     url: "tp6",
-    icon: Sigma,
+    icon: Layers,
   },
 ];
 

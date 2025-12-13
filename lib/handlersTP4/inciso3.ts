@@ -55,7 +55,7 @@ export async function handleInciso3({
 
     setImagenes(imagenesCargadas);
   } catch (error) {
-    console.error("❌ Error en Inciso 3:", error);
+    console.error("Error en Inciso 3:", error);
     setSalidaConsola("Error de comunicación.");
   } finally {
     setIsLoading(false);

@@ -1,4 +1,5 @@
-import { fetchTexto, API_BASE_URL } from "../utils";
+// lib/handlersTP1/inciso2.ts
+import { fetchTexto, fetchImagen, API_BASE_URL } from "../utils";
 
 export async function handleInciso2({
   setConsigna,
@@ -14,29 +15,41 @@ export async function handleInciso2({
   setIsLoading: (val: boolean) => void;
 }) {
   try {
+    // 1. Limpiamos el estado y activamos el loader
     setConsigna("");
     setSalidaConsola("");
+    setExperiencia("");
     setImagenes([]);
     setIsLoading(true);
 
-    // Cargar los textos del inciso 2 del TP1
-    const [consignaTexto, explicacionTexto, problemasTexto] = await Promise.all(
-      [
+    // 2. Hacemos todas las peticiones en paralelo (Bloqueante)
+    // El loader no se irá hasta que el texto Y la imagen se hayan descargado.
+    const [consignaTexto, explicacionTexto, problemasTexto, imgZoomUrl] =
+      await Promise.all([
         fetchTexto(`${API_BASE_URL}/tp1/inciso-2/consigna`),
         fetchTexto(`${API_BASE_URL}/tp1/inciso-2/explicacion`),
         fetchTexto(`${API_BASE_URL}/tp1/inciso-2/problemas`),
-      ]
-    );
+        // Usamos tu utilidad fetchImagen que ya maneja el blob y el objectURL
+        fetchImagen(`${API_BASE_URL}/tp1/inciso-2/grafico-zoom`),
+      ]);
 
+    // 3. Actualizamos el estado de una sola vez
     setConsigna(consignaTexto || "Error cargando consigna.");
     setSalidaConsola(explicacionTexto || "Error cargando explicación.");
-    setExperiencia(problemasTexto || "Error cargando problemas.");
+    setExperiencia(problemasTexto || "Error cargando análisis.");
 
-    // Por ahora no hay imágenes para este inciso
-    setImagenes([]);
+    // Verificamos si la imagen llegó correctamente
+    if (imgZoomUrl) {
+      setImagenes([imgZoomUrl]);
+    } else {
+      console.warn("La imagen del gráfico zoom no se pudo cargar.");
+      setImagenes([]);
+    }
   } catch (error) {
-    console.error("❌ Error general en handleInciso2A (TP1):", error);
+    console.error("Error general en handleInciso2 (TP1):", error);
+    setExperiencia("Ocurrió un error inesperado al cargar los datos.");
   } finally {
+    // 4. Desactivamos el loader solo cuando todo terminó
     setIsLoading(false);
   }
 }

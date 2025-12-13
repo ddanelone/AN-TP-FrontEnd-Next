@@ -1,4 +1,4 @@
-import { fetchTexto, API_BASE_URL } from "../utils";
+import { fetchTexto, fetchImagen, API_BASE_URL } from "../utils";
 
 export async function handleInciso1({
   setConsigna,
@@ -14,30 +14,35 @@ export async function handleInciso1({
   setIsLoading: (val: boolean) => void;
 }) {
   try {
+    // 1. Reset de estado y loader
     setConsigna("");
     setSalidaConsola("");
     setImagenes([]);
+    setExperiencia(""); // Limpiamos experiencia previa
     setIsLoading(true);
 
-    // 📘 Traer consigna teórica
-    const consignaTexto = await fetchTexto(
-      `${API_BASE_URL}/tp2/inciso_1/consigna`
-    );
+    // 2.Cargar Textos Teóricos (Paralelo)
+    // Agregamos la llamada a /conclusiones aquí
+    const [consignaTexto, conclusionesTexto] = await Promise.all([
+      fetchTexto(`${API_BASE_URL}/tp2/inciso_1/consigna`),
+      fetchTexto(`${API_BASE_URL}/tp2/inciso_1/conclusiones`),
+    ]);
 
     setConsigna(consignaTexto || "Error cargando consigna.");
+    setExperiencia(conclusionesTexto || "Error cargando conclusiones.");
 
-    // 🔁 Ocultar mensaje (simulado con texto hardcodeado)
+    // 3.Proceso LSB: Ocultar mensaje (POST)
     const mensaje = encodeURIComponent(
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
     );
-    const ocultarURL = `${API_BASE_URL}/tp2/inciso_1/ocultar?mensaje=${mensaje}`;
 
-    const resPost = await fetch(ocultarURL, {
-      method: "POST",
-      headers: {
-        Accept: "text/plain",
-      },
-    });
+    const resPost = await fetch(
+      `${API_BASE_URL}/tp2/inciso_1/ocultar?mensaje=${mensaje}`,
+      {
+        method: "POST",
+        headers: { Accept: "text/plain" },
+      }
+    );
 
     if (!resPost.ok) {
       const errorText = await resPost.text();
@@ -46,50 +51,37 @@ export async function handleInciso1({
 
     const respuestaOcultamiento = await resPost.text();
 
-    // 📤 Extraer imagen oculta
+    // 4.Proceso LSB: Extraer mensaje (GET)
     const respuestaExtraccion = await fetchTexto(
       `${API_BASE_URL}/tp2/inciso_1/extraer`
     );
 
-    const salidaFinal = `
+    // Renderizamos la salida en la "consola" del frontend
+    setSalidaConsola(
+      `
 📥 Resultado del ocultamiento:
 ${respuestaOcultamiento}
 
 📤 Resultado de la extracción:
 ${respuestaExtraccion}
-    `.trim();
+    `.trim()
+    );
 
-    setSalidaConsola(salidaFinal);
+    // 5.Cargar Imágenes (Paralelo)
+    // Usamos fetchImagen para simplificar y asegurar que la imagen estego ya existe tras el POST
+    const [imgOriginal, imgEstego] = await Promise.all([
+      fetchImagen(`${API_BASE_URL}/tp2/inciso_1/imagen-original`),
+      fetchImagen(`${API_BASE_URL}/tp2/inciso_1/imagen-estego`),
+    ]);
 
-    // Cargar imágenes
-    const rutas = ["imagen-original", "imagen-estego"];
-    const imagenesUrls: string[] = [];
-
-    for (const ruta of rutas) {
-      try {
-        const res = await fetch(`${API_BASE_URL}/tp2/inciso_1/${ruta}`, {
-          method: "GET",
-          headers: { Accept: "image/png" },
-        });
-
-        if (!res.ok) {
-          const errorText = await res.text();
-          console.warn(`Error cargando imagen ${ruta}: ${errorText}`);
-          continue;
-        }
-
-        const blob = await res.blob();
-        imagenesUrls.push(URL.createObjectURL(blob));
-      } catch (err) {
-        console.warn(`Excepción al cargar imagen ${ruta}:`, err);
-      }
-    }
-
-    setImagenes(imagenesUrls);
-    setExperiencia("");
+    // Filtramos URLs nulas en caso de que alguna falle
+    const imagenesValidas = [imgOriginal, imgEstego].filter(
+      (url): url is string => !!url
+    );
+    setImagenes(imagenesValidas);
   } catch (error) {
-    console.error("❌ Error general en handleInciso2 (TP2):", error);
-    setSalidaConsola("Error ejecutando el ocultamiento o la extracción.");
+    console.error("Error general en handleInciso1 (TP2):", error);
+    setSalidaConsola("Error ejecutando el proceso LSB o cargando los datos.");
   } finally {
     setIsLoading(false);
   }

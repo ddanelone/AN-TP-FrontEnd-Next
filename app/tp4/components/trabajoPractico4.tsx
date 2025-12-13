@@ -71,7 +71,9 @@ const TrabajoPractico4 = () => {
         <LogoHoverCard />
 
         <ul className="space-y-4 mt-6 w-full">
-          <li className="text-lg font-bold px-1 text-center">T.P. 4</li>
+          <li className="text-lg font-semibold px-2 text-justify">
+            Procesamiento de imágenes y extracción de contornos:
+          </li>
           <li>
             <IncisoButton
               label="Punto 1"
@@ -79,12 +81,18 @@ const TrabajoPractico4 = () => {
               isLoading={isLoading}
             />
           </li>
+          <li className="text-lg font-semibold px-2 text-justify">
+            Medición del ángulo de contacto:
+          </li>
           <li>
             <IncisoButton
               label="Punto 2"
               onClick={onClickInciso2}
               isLoading={isLoading1}
             />
+          </li>
+          <li className="text-lg font-semibold px-2 text-justify">
+            Análisis de variables auxiliares:
           </li>
           <li>
             <IncisoButton
@@ -95,13 +103,11 @@ const TrabajoPractico4 = () => {
           </li>
         </ul>
 
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-
         <footer className="mt-auto text-sm text-center">
+          <br />
+          <br />
+          <br />
+          <br />
           Grupo 7: Bagnarol - Danelone - Farías - Paduli - Rafart
         </footer>
       </div>
@@ -125,7 +131,7 @@ const TrabajoPractico4 = () => {
           />
 
           <PanelAccordion
-            titulo="Problemas en la resolución"
+            titulo="Fundamentación y Conclusiones"
             contenido={experiencia}
             placeholder="Cargá un inciso para ver las experiencias."
           />

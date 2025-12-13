@@ -61,7 +61,7 @@ export async function handleInciso1({
 
     setImagenes(imagenesCargadas);
   } catch (error) {
-    console.error("❌ Error en Inciso 1:", error);
+    console.error("Error en Inciso 1:", error);
     setSalidaConsola(
       "Ocurrió un error al procesar los datos. Intente nuevamente."
     );

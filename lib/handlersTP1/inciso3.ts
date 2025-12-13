@@ -46,10 +46,7 @@ export async function handleInciso3({
 
     setImagenes(imagenes);
   } catch (error) {
-    console.error(
-      "❌ Error general al cargar datos del inciso 3 (TP1):",
-      error
-    );
+    console.error("Error general al cargar datos del inciso 3 (TP1):", error);
   } finally {
     setIsLoading2(false);
   }

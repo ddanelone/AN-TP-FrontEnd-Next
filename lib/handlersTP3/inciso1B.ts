@@ -32,7 +32,7 @@ export async function handleInciso1B({
     const grafico = await fetchImagen(`${API_BASE_URL}/tp3/raices/grafico4`);
     setImagenes(grafico ? [grafico] : []);
   } catch (error) {
-    console.error("❌ Error general en handleInciso1B:", error);
+    console.error("Error general en handleInciso1B:", error);
   } finally {
     setIsLoading(false);
   }

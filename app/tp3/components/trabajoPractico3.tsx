@@ -97,23 +97,26 @@ const TrabajoPractico3 = () => {
         <LogoHoverCard />
 
         <ul className="space-y-4 mt-6 w-full">
-          <li className="text-lg font-bold px-1 text-center">T.P. 3</li>
-          <li className="text-lg font-semibold px-2">Punto 1</li>
+          <li className="text-lg font-semibold px-2 text-justify">
+            Busqueda de raices en funciones no-lineales:
+          </li>
           <li>
             <IncisoButton
-              label="Inciso a"
+              label="Punto 1 - Inciso a"
               onClick={onClickIncisoA}
               isLoading={isLoading}
             />
           </li>
           <li>
             <IncisoButton
-              label="Inciso b"
+              label="Punto 1 - Inciso b"
               onClick={onClickIncisoB}
               isLoading={isLoading1}
             />
           </li>
-          <li className="text-lg font-semibold px-2">Punto 2</li>
+          <li className="text-lg font-semibold px-2 text-justify">
+            Aplicación en sistemas de gases:
+          </li>
           <li>
             <li>
               <CondicionesInicialesHover
@@ -123,26 +126,25 @@ const TrabajoPractico3 = () => {
           </li>
           <li>
             <IncisoButton
-              label="Inciso a"
+              label="Punto 2 - Inciso a"
               onClick={onClickInciso2A}
               isLoading={isLoading2}
             />
           </li>
           <li>
             <IncisoButton
-              label="Inciso b"
+              label="Punto 2 -Inciso b"
               onClick={onClickInciso2B}
               isLoading={isLoading3}
             />
           </li>
         </ul>
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
 
         <footer className="mt-auto text-sm text-center">
+          <br />
+          <br />
+          <br />
+          <br />
           Grupo 7: Bagnarol - Danelone - Farías - Paduli - Rafart
         </footer>
       </div>
@@ -166,7 +168,7 @@ const TrabajoPractico3 = () => {
           />
 
           <PanelAccordion
-            titulo="Problemas en la resolución"
+            titulo="Fundamentación y Conclusiones"
             contenido={experiencia}
             placeholder="Cargá un inciso para ver las experiencias."
           />

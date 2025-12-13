@@ -60,7 +60,7 @@ export async function handleInciso1({
 
     setImagenes(imagenesUrls);
   } catch (error) {
-    console.error("❌ Error general en handleInciso1A (TP1):", error);
+    console.error("Error general en handleInciso1A (TP1):", error);
   } finally {
     setIsLoading(false);
   }
