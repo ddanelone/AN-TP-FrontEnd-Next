@@ -6,8 +6,8 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-//export const API_BASE_URL = "http://sd-4140038-h00002.ferozo.net/api";
-export const API_BASE_URL = "http://localhost:8000/api";
+export const API_BASE_URL = "http://sd-4140038-h00002.ferozo.net/api";
+//export const API_BASE_URL = "http://localhost:8000/api";
 
 export async function fetchTexto(url: string): Promise<string> {
   try {
@@ -15,7 +15,7 @@ export async function fetchTexto(url: string): Promise<string> {
     if (!res.ok) throw new Error(`Error ${res.status}: ${await res.text()}`);
     return await res.text();
   } catch (error) {
-    console.warn(`⚠️ fetchTexto(${url}) →`, error);
+    console.warn(`fetchTexto(${url}) →`, error);
     return "";
   }
 }
@@ -29,7 +29,7 @@ export async function fetchJSON<T = unknown>(url: string): Promise<T | null> {
     if (!res.ok) throw new Error(`Error ${res.status}: ${await res.text()}`);
     return await res.json();
   } catch (error) {
-    console.warn(`⚠️ fetchJSON(${url}) →`, error);
+    console.warn(`fetchJSON(${url}) →`, error);
     return null;
   }
 }
@@ -48,7 +48,7 @@ export async function fetchPostJSON<T = unknown>(
     if (!res.ok) throw new Error(`Error ${res.status}: ${await res.text()}`);
     return await res.json();
   } catch (error) {
-    console.warn(`⚠️ fetchPostJSON(${url}) →`, error);
+    console.warn(`fetchPostJSON(${url}) →`, error);
     return null;
   }
 }
@@ -60,7 +60,7 @@ export async function fetchImagen(url: string): Promise<string | null> {
     const blob = await res.blob();
     return URL.createObjectURL(blob);
   } catch (error) {
-    console.warn(`⚠️ fetchImagen(${url}) →`, error);
+    console.warn(`fetchImagen(${url}) →`, error);
     return null;
   }
 }

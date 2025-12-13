@@ -52,7 +52,7 @@ export async function handleInciso2A({
     const textoSalida = `
 ${explicacionTexto}
 
-📌 Resultado numérico:
+Resultado numérico:
 - Volumen ideal: ${resultado?.volumen_ideal} m³/mol
 
 - Volumen calculado con Taylor: ${resultado?.volumen_taylor} m³/mol
@@ -81,7 +81,7 @@ ${explicacionTexto}
 
     setImagenes(imagenes);
   } catch (error) {
-    console.error("❌ Error general al cargar datos del inciso 2A:", error);
+    console.error("Error general al cargar datos del inciso 2A:", error);
   } finally {
     setIsLoading2(false);
   }

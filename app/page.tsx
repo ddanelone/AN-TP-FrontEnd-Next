@@ -2,6 +2,8 @@ import CardTp1 from "@/components/card-tp1";
 import CardTP2 from "@/components/card-tp2";
 import CardTP3 from "@/components/card-tp3";
 import CardTP4 from "@/components/card-tp4";
+import CardTP5 from "@/components/card-tp5";
+import CardTP6 from "@/components/card-tp6";
 
 export default function Home() {
   return (
@@ -15,6 +17,8 @@ export default function Home() {
         <CardTP2 />
         <CardTP3 />
         <CardTP4 />
+        <CardTP5 />
+        <CardTP6 />
       </div>
     </main>
   );

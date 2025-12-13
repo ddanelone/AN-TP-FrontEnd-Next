@@ -54,7 +54,7 @@ export async function handleInciso2({
 
     setImagenes(imagenesCargadas);
   } catch (error) {
-    console.error("❌ Error en Inciso 2:", error);
+    console.error("Error en Inciso 2:", error);
     setSalidaConsola("Error al obtener datos.");
   } finally {
     setIsLoading(false);

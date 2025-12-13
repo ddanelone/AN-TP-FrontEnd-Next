@@ -72,37 +72,41 @@ const TrabajoPractico2 = () => {
         <LogoHoverCard />
 
         <ul className="space-y-4 mt-6 w-full">
-          <li className="text-lg font-bold px-1 text-center">T.P. 2</li>
+          <li className="text-lg font-semibold px-2 text-center">
+            Esteganografía con el método LSB:
+          </li>
           <li>
             <IncisoButton
-              label="Inciso 1"
+              label="Punto 1"
               onClick={onClickInciso1}
               isLoading={isLoading}
             />
           </li>
+          <li className="text-lg font-semibold px-2 text-center">
+            Esteganografía usando la Transformada de Fourier 2D:
+          </li>
           <li>
             <IncisoButton
-              label="Inciso 2"
+              label="Punto 2"
               onClick={onClickInciso2}
               isLoading={isLoading1}
             />
           </li>
+
           <li>
             <IncisoButton
-              label="Inciso 3"
+              label="Punto 3"
               onClick={onClickInciso3}
               isLoading={isLoading2}
             />
           </li>
         </ul>
 
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-
         <footer className="mt-auto text-sm text-center">
+          <br />
+          <br />
+          <br />
+          <br />
           Grupo 7: Bagnarol - Danelone - Farías - Paduli - Rafart
         </footer>
       </div>
@@ -126,7 +130,7 @@ const TrabajoPractico2 = () => {
           />
 
           <PanelAccordion
-            titulo="Problemas en la resolución"
+            titulo="Fundamentación y Conclusiones"
             contenido={experiencia}
             placeholder="Cargá un inciso para ver las experiencias."
           />

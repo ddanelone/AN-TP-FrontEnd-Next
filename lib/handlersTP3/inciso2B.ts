@@ -77,7 +77,7 @@ export async function handleInciso2B({
 
     setImagenes(imagenes);
   } catch (error) {
-    console.error("❌ Error al procesar el inciso 2B:", error);
+    console.error("Error al procesar el inciso 2B:", error);
     setSalidaConsola("Error al obtener los resultados del backend.");
   } finally {
     setIsLoading3(false);
