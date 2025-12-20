@@ -1,3 +1,4 @@
+// lib/handlersTP4/inciso1.ts
 import { fetchTexto, fetchImagen, API_BASE_URL } from "../utils";
 
 interface IncisoProps {
