@@ -1,22 +1,50 @@
-# Requisitos para ejcutar el código:
+# Numerical Analysis Dashboard:
 
-Tener instalado node.js (https://nodejs.org/es)
-Instalar la versión LTS
+Next.js InterfaceEsta es la plataforma de visualización interactiva desarrollada para el análisis y representación de resultados del motor de cálculo de Análisis Numérico. El frontend utiliza Next.js 16 para ofrecer una experiencia de usuario fluida, permitiendo la interacción con modelos matemáticos complejos en tiempo real.
 
-# Si es la primera vez que van a correr el código
+# Propósito
 
-En la carpeta donde está el archivo package.json, ejecutar:
+Visualizar de manera intuitiva los resultados generados por el backend de FastAPI, facilitando la interpretación de datos científicos.
+
+# Tecnologías Utilizadas
+
+TecnologíaFunciónNext.js 16
+Framework React con App Router para alto rendimiento.
+TypeScriptTipado estático para garantizar la robustez del código.
+Tailwind CSSDiseño responsivo y estética de dashboard profesional.
+Lucide IconsIconografía minimalista para mejorar la navegación.
+
+# Requisitos Previos
+
+Node.js: Se requiere la versión LTS (Long Term Support). Puedes descargarla en nodejs.org.
+
+# Backend Activo:
+
+Este frontend es una interfaz de consumo. Es obligatorio tener el servidor de FastAPI corriendo en segundo plano para que las peticiones de cálculo sean procesadas.
+
+# Instalación y Configuración
+
+1. Preparación del Entorno
+   Si es la primera vez que vas a ejecutar el proyecto, sitúate en la carpeta raíz (donde se encuentra el archivo package.json) y ejecuta el siguiente comando para instalar las dependencias de forma segura:
 
 npm install --force
 
-# Para levantar el servicio:
+2. Ejecución en Desarrollo
+   Para levantar el servidor local y visualizar la aplicación, utiliza:
 
-npx next dev
+next dev
 
-# Para acceder al sitio web, en el navegador, ir a:
+3. Acceso a la Plataforma
+   Una vez que el servicio esté activo, abre tu navegador e ingresa a:
 
-https://localhost:3000
+http://localhost:3000
 
-# El único TP implementado por ahora es el TP3. Obviamente, hay que tener corriendo en otro proceso el backend de FastAPI para que el código funcione.
+# Nota de Integración:
 
-# Salute.
+Asegúrate de que el backend esté escuchando en el puerto configurado (habitualmente localhost:8000) para que el frontend pueda despachar las solicitudes de cálculo.
+
+# Autor
+
+Diego F. Danelone
+Analista Universitario de Sistemas (UTN FRSF)
+Abogado (UNL)
